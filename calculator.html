@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Basic Calculator</title>
+  <style>
+    body {
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+    }
+
+    .calculator {
+      background: #6be70c;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      width: 320px;
+    }
+
+    .display {
+      background: #340ec9;
+      color: #fff;
+      padding: 15px;
+      font-size: 24px;
+      border-radius: 8px;
+      text-align: right;
+      margin-bottom: 15px;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      padding: 20px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #e1e806;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #d5d5d5;
+    }
+
+    .operator {
+      background-color: #f9a825;
+      color: #fff;
+    }
+
+    .equal {
+      background-color: #43a047;
+      color: #fff;
+      grid-column: span 2;
+    }
+
+    .clear {
+      background-color: #e53935;
+      color: #fff;
+      grid-column: span 2;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="display" id="display">0</div>
+    <div class="buttons">
+      <button onclick="append('7')">7</button>
+      <button onclick="append('8')">8</button>
+      <button onclick="append('9')">9</button>
+      <button class="operator" onclick="setOperator('/')">÷</button>
+
+      <button onclick="append('4')">4</button>
+      <button onclick="append('5')">5</button>
+      <button onclick="append('6')">6</button>
+      <button class="operator" onclick="setOperator('*')">×</button>
+
+      <button onclick="append('1')">1</button>
+      <button onclick="append('2')">2</button>
+      <button onclick="append('3')">3</button>
+      <button class="operator" onclick="setOperator('-')">−</button>
+
+      <button onclick="append('0')">0</button>
+      <button onclick="append('.')">.</button>
+      <button class="operator" onclick="setOperator('%')">%</button>
+      <button class="operator" onclick="setOperator('+')">+</button>
+
+      <button class="clear" onclick="clearAll()">C</button>
+      <button class="equal" onclick="calculate()">=</button>
+    </div>
+  </div>
+
+  <script>
+    let current = '';
+    let previous = '';
+    let operator = null;
+
+    function append(number) {
+      if (number === '.' && current.includes('.')) return;
+      current += number;
+      updateDisplay();
+    }
+
+    function setOperator(op) {
+      if (current === '') return;
+      if (previous !== '') {
+        calculate();
+      }
+      operator = op;
+      previous = current;
+      current = '';
+    }
+
+    function calculate() {
+      let result;
+      const prev = parseFloat(previous);
+      const curr = parseFloat(current);
+
+      if (isNaN(prev) || isNaN(curr)) return;
+
+      switch (operator) {
+        case '+':
+          result = prev + curr;
+          break;
+        case '-':
+          result = prev - curr;
+          break;
+        case '*':
+          result = prev * curr;
+          break;
+        case '/':
+          result = curr !== 0 ? prev / curr : 'Error';
+          break;
+        case '%':
+          result = curr !== 0 ? prev % curr : 'Error';
+          break;
+        default:
+          return;
+      }
+
+      current = result.toString();
+      operator = null;
+      previous = '';
+      updateDisplay();
+    }
+
+    function clearAll() {
+      current = '';
+      previous = '';
+      operator = null;
+      updateDisplay();
+    }
+
+    function updateDisplay() {
+      document.getElementById('display').innerText = current || '0';
+    }
+  </script>
+</body>
+</html>
